@@ -10,6 +10,7 @@ export default defineConfig({
         "gap-review.spec.ts",
         "coil-diagnostics.spec.ts",
         "building-hierarchy.spec.ts",
+        "learning-feedback.spec.ts",
       ],
     },
     {

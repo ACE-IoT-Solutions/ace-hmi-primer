@@ -72,7 +72,7 @@ test("unit changes are reversible and do not alter the underlying process snapsh
   assert.equal(labScenarios.high.actual, 24.4);
 });
 test("reference fixes and expanded checklist preserve actionable source locators", () => {
-  assert.equal(glossary.length, 44);
+  assert.equal(glossary.length, 55);
   assert.equal(glossary.find((item) => item[0] === "HMI")![2], "3.1.21");
   assert.match(glossary.find((item) => item[0] === "Faceplate")![2]!, /3.1.17/);
   assert.equal(checklist.length, 16);

@@ -22,7 +22,7 @@ Completed results can be collected in Google Sheets and optionally added to Pipe
 
 - Ten lessons covering operator tasks, lifecycle and system standards, structure/navigation, visual emphasis, information context, interaction, performance, validation/training, alarms, and workspace/devices/access.
 - Twelve building-focused lab exercises: controlled 3D comparison, cascading alarms, overrides, delayed/rejected writes, whole-display failure, notification outages, formatting/faceplates, batch commands, display-style selection, navigation/yoking, viewing context, timed tasks and lifecycle review. Exercises share a unit toggle (°C by default, °F available); the exceptional-entry clinic explicitly states its °C ranges.
-- Searchable glossary with 44 terms and source locators.
+- Searchable glossary with 55 terms, source locators and direct links from first-use lesson terms.
 - Sixty original practice questions, at least five per lesson, with explanations, source clauses, and explicit basis labels. Rounds contain 15 distinct questions.
 - Results review, JSON result download, and a printable 16-topic project review checklist.
 
@@ -94,3 +94,5 @@ Question content and scoring live in `src/data/questions.json` and the app. Edit
 **One-time migration:** replace the old bank-coupled `Code.gs` with [receiver version 2026-11-26.1](integrations/google-apps-script/Code.gs), then edit the existing Apps Script deployment and choose **New version → Deploy**. Keep the existing URL and current-spreadsheet manifest. The generic receiver reports `questionBankIndependent: true`; the frontend then uses the full bank automatically. Until that migration, an older receiver's reported capacity preserves compatible core rounds. See the [receiver guide](integrations/google-apps-script/README.md).
 
 Timed detection records use `ace-hmi-usability-runs-v1` in this browser only; they are not included in Google Sheets/Pipedrive submissions. Audible-alarm design is taught in text and exercises without audio playback. Color-view matrices and device contexts are illustrative approximations, not substitutes for tests with representative users and actual hardware.
+
+Lesson navigation explicitly focuses and aligns the new lesson’s beginning after rendering, including Next, lesson tiles, repeated selection, direct links and browser Back/Forward. Each lesson introduces its own abbreviations (for example, Management of Change (MOC)) and links first mentions to the glossary. “Reading the standard references” explains the standard identifier, clause numbers and § section symbol.

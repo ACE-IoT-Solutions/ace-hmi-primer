@@ -70,7 +70,7 @@ export const lessonAdditions: Record<string, Partial<Lesson>> = {
     additionalSections: [
       {
         title: "Separate HMI timing from human performance",
-        text: "Duty factors describe system response; performance-shaping factors affect how quickly people detect, diagnose and act. A useful review measures both. A boiler can be a small process system; geographically distributed BAS sites may resemble SCADA/RTU use. Select requirements for the category and real communications constraints (§ 8.1–8.3; standard guidance and ACE application).",
+        text: "Duty factors describe system response; performance-shaping factors affect how quickly people detect, diagnose and act. A useful review measures both. A boiler can be a small process system; geographically distributed BAS sites may resemble SCADA systems using RTUs. Select requirements for the category and real communications constraints (§ 8.1–8.3; standard guidance and ACE application).",
       },
       {
         title: "Refresh relative to process dynamics",
@@ -86,7 +86,7 @@ export const lessonAdditions: Record<string, Partial<Lesson>> = {
       },
       {
         title: "Choose an implementation that can support the control duty",
-        text: "Specify acceptable display scripting in the style guide and handle communication delays and failures. Control or procedural logic should run in a control-system component and method that meet availability and maintenance needs; the standard permits that component to be an HMI or controller. A browser-page-lifetime script is an unsuitable basis for the example freeze-protection duty (§ 4.2.2.1.1; standard guidance and ACE judgment).",
+        text: "Specify acceptable display scripting in the style guide and handle communication delays and failures. Control or procedural logic should run in a control-system component and method that meet availability and maintenance needs; the standard permits that component to be a human-machine interface or controller. A browser-page-lifetime script is an unsuitable basis for the example freeze-protection duty (§ 4.2.2.1.1; standard guidance and ACE judgment).",
       },
     ],
   },

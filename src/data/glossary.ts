@@ -1,7 +1,7 @@
 export const glossary = [
   [
     "HMI",
-    "The hardware and software through which users monitor and interact with a process control system.",
+    "Human-machine interface (HMI): the hardware and software through which users monitor and interact with a process control system.",
     "3.1.21",
   ],
   [
@@ -116,7 +116,7 @@ export const glossary = [
   ],
   [
     "Management of Change",
-    "A controlled process for assessing, authorizing, implementing, and documenting changes and their effects.",
+    "Management of Change (MOC): a controlled process for assessing, authorizing, implementing, and documenting changes and their effects.",
     "4.6.1",
   ],
   [
@@ -214,5 +214,60 @@ export const glossary = [
     "Override / forced value",
     "An applied state in which an explicit manual or higher-priority value holds a point instead of its normal automatic demand.",
     "ACE practice; 9.1.1(c, k)",
+  ],
+  [
+    "ANSI",
+    "American National Standards Institute. In ANSI/ISA-101.01-2015, ANSI identifies the American national standards context; it is not a clause number.",
+    "Reading aid · organization name",
+  ],
+  [
+    "ISA",
+    "International Society of Automation, the organization publishing the ISA-101 standards series. ISA-101 is a series identifier; ANSI/ISA-101.01-2015 identifies the edition used in this primer.",
+    "Reading aid · organization and document identifier",
+  ],
+  [
+    "Standard and clause references",
+    "ANSI/ISA-101.01-2015 names the complete standard and its 2015 edition. A clause is a numbered section within that document. The symbol § means section: § 4.2.3 points to clause 4.2.3, not another standard. A reference tells you where to look; a clause may contain requirements, recommendations or definitions, so its number alone does not establish mandatory wording.",
+    "Reading aid · references throughout this primer",
+  ],
+  [
+    "AHU",
+    "Air-handling unit (AHU): building equipment that conditions and delivers air. AHU-01 is an example equipment identifier in the lab.",
+    "ACE building terminology",
+  ],
+  [
+    "HVAC",
+    "Heating, ventilation, and air conditioning (HVAC): the building systems that provide these services.",
+    "ACE building terminology",
+  ],
+  [
+    "BAS",
+    "Building automation system (BAS): a system for monitoring and controlling building services. Building management system (BMS) is another common term; project scope and naming vary.",
+    "ACE building terminology",
+  ],
+  [
+    "BMS",
+    "Building management system (BMS): a common name for a system used to supervise building services; compare building automation system (BAS).",
+    "ACE building terminology",
+  ],
+  [
+    "SCADA",
+    "Supervisory control and data acquisition (SCADA): supervisory monitoring and control of distributed processes or equipment.",
+    "Reading aid · control-system terminology",
+  ],
+  [
+    "RTU",
+    "Remote terminal unit (RTU): a remote control/telemetry device in the SCADA context used in this primer. In building practice RTU can also mean rooftop unit; read the surrounding context.",
+    "Reading aid · context-dependent abbreviation",
+  ],
+  [
+    "BACnet",
+    "Building Automation and Control Networks (BACnet): a communications protocol used in building automation. The lab’s priority-8 override is an illustrative application, not a complete protocol implementation.",
+    "ACE building terminology",
+  ],
+  [
+    "3D",
+    "Three-dimensional (3D): a rendering that represents depth or spatial form. A 3D equipment image does not, by itself, provide additional process measurements.",
+    "ACE graphics terminology",
   ],
 ];

@@ -26,7 +26,7 @@ const baseLessons: Lesson[] = [
     sections: [
       {
         title: "Begin with a decision",
-        text: "An HMI connects people to a process. The useful question is what an operator needs to notice, understand, and do next. A page containing every available point may still fail to support a single operational decision.",
+        text: "A human-machine interface connects people to a process. The useful question is what an operator needs to notice, understand, and do next. A page containing every available point may still fail to support a single operational decision.",
       },
       {
         title: "Find the real tasks",
@@ -128,7 +128,7 @@ const baseLessons: Lesson[] = [
     example:
       "Instead of a bright green fan and blue duct during all normal operation, use quiet normal states and an explicit “SUPPLY TEMPERATURE HIGH” label when needed. An alarm border and text keep the meaning visible in grayscale.",
     exercise:
-      "Compare the animated 3D mimic with the task-focused display. Pause the motion, then add operating context to the mimic. Identify which change supplies evidence about the process. Check both displays in grayscale.",
+      "Compare the animated 3D mimic with the task-focused display. Pause the motion, then compare decorative 3D, 3D with operating context, and the task-focused display. Identify which information supplies evidence about the process. Check the presentations in grayscale.",
     takeaway:
       "A condition should remain understandable when its color disappears.",
     clauses: "4.2.2.1.2; 5.2.1.1–5.2.1.5",

@@ -3,6 +3,8 @@ import { computed, nextTick, onMounted, onUnmounted, ref } from "vue";
 import DesignLab from "./components/DesignLab.vue";
 import QuizPage from "./components/QuizPage.vue";
 import { lessons, standardTitle, standardUrl } from "./data/lessons";
+import LearningText from "./components/LearningText.vue";
+import { annotateLesson, glossarySlug } from "./lib/learning-terms";
 import LessonCards from "./components/LessonCards.vue";
 import { checklist } from "./data/review-checklist";
 import { questions } from "./lib/quiz";
@@ -23,30 +25,58 @@ const lesson = computed(
   () => lessons.find((l) => l.id === activeLesson.value) ?? lessons[0]!,
 );
 const search = ref("");
+const glossarySelection = ref("");
+const lessonText = computed(() => annotateLesson(lesson.value));
 const filteredGlossary = computed(() =>
   glossary.filter((item) =>
-    item.join(" ").toLowerCase().includes(search.value.toLowerCase()),
+    glossarySelection.value
+      ? item[0] === glossarySelection.value
+      : item.join(" ").toLowerCase().includes(search.value.toLowerCase()),
   ),
 );
 const completed = ref<string[]>([]);
 const storageWarning = ref("");
 const checks = ref<string[]>([]);
 
-function syncHash() {
+let revealVersion = 0;
+let previousScrollRestoration: ScrollRestoration | undefined;
+async function revealContent(id: string) {
+  const version = ++revealVersion;
+  await nextTick();
+  // Focus alone may keep a partly visible article at the old scroll offset on mobile Chrome.
+  requestAnimationFrame(() => {
+    if (version !== revealVersion) return;
+    const element = document.getElementById(id);
+    element?.focus({ preventScroll: true });
+    element?.scrollIntoView({ block: "start", behavior: "instant" });
+  });
+}
+function syncHash(initial = false) {
   const [target, id] = window.location.hash.slice(1).split("/");
   page.value = nav.some((n) => n.id === target) ? (target as Page) : "learn";
-  if (id && lessons.some((l) => l.id === id)) activeLesson.value = id;
+  const lessonRoute = target === "learn" && lessons.some((l) => l.id === id);
+  if (lessonRoute) activeLesson.value = id!;
+  const term =
+    target === "glossary" && id
+      ? glossary.find((item) => glossarySlug(item[0]!) === id)
+      : undefined;
+  glossarySelection.value = term?.[0] ?? "";
+  if (target === "glossary") search.value = term?.[0] ?? "";
+  if (lessonRoute) void revealContent("lesson-content");
+  else if (term) void revealContent(`glossary-${glossarySlug(term[0]!)}`);
+  else if (!initial) void revealContent("main");
 }
+const onHashChange = () => syncHash();
 function navigate(target: Page, id?: string) {
-  window.location.hash = `${target}${id ? `/${id}` : ""}`;
-}
-function openLesson(id: string) {
-  navigate("learn", id);
+  const hash = `#${target}${id ? `/${id}` : ""}`;
+  if (window.location.hash === hash) syncHash();
+  else window.location.hash = hash;
 }
 function selectLesson(id: string) {
-  activeLesson.value = id;
   navigate("learn", id);
-  nextTick(() => document.getElementById("lesson-content")?.focus());
+}
+function openLesson(id: string) {
+  selectLesson(id);
 }
 function markComplete() {
   completed.value = completed.value.includes(lesson.value.id)
@@ -62,16 +92,11 @@ function markComplete() {
 function printChecklist() {
   window.print();
 }
-function startLearning() {
-  nextTick(() =>
-    document
-      .getElementById("lesson-content")
-      ?.scrollIntoView({ behavior: "smooth" }),
-  );
-}
 onMounted(() => {
-  syncHash();
-  window.addEventListener("hashchange", syncHash);
+  previousScrollRestoration = history.scrollRestoration;
+  history.scrollRestoration = "manual";
+  syncHash(true);
+  window.addEventListener("hashchange", onHashChange);
   try {
     const saved = JSON.parse(
       localStorage.getItem("ace-hmi-lessons-v1") ?? "[]",
@@ -85,11 +110,18 @@ onMounted(() => {
       "Saved lesson progress could not be read. You can still use every lesson.";
   }
 });
-onUnmounted(() => window.removeEventListener("hashchange", syncHash));
+onUnmounted(() => {
+  revealVersion++;
+  window.removeEventListener("hashchange", onHashChange);
+  if (previousScrollRestoration)
+    history.scrollRestoration = previousScrollRestoration;
+});
 </script>
 
 <template>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" @click.prevent="revealContent('main')"
+    >Skip to content</a
+  >
   <header class="site-header">
     <a class="brand" href="#learn" aria-label="ACE HMI Primer home"
       ><img class="brand-logo" :src="aceMark" alt="" aria-hidden="true" /><span
@@ -118,13 +150,13 @@ onUnmounted(() => window.removeEventListener("hashchange", syncHash));
           <p>
             Help operators see what matters, understand what is changing, and
             act with confidence. Learn the principles behind effective
-            human-machine interfaces.
+            human-machine interfaces (HMIs).
           </p>
           <div class="actions">
             <a
               class="primary button"
               href="#learn/purpose"
-              @click="startLearning"
+              @click.prevent="selectLesson('purpose')"
               >Start learning</a
             ><a class="button" href="#lab">Open the design lab</a>
           </div>
@@ -206,23 +238,58 @@ onUnmounted(() => window.removeEventListener("hashchange", syncHash));
             {{ lessons.length }}</span
           >
           <h2>{{ lesson.title }}</h2>
-          <p class="lead">{{ lesson.summary }}</p>
-          <section v-for="section in lesson.sections" :key="section.title">
+          <p class="lead"><LearningText :segments="lessonText.summary" /></p>
+          <details class="reference-guide">
+            <summary>Reading the standard references</summary>
+            <p>
+              {{ standardTitle }} identifies the complete standard and its 2015
+              edition. ANSI is the
+              <a href="#glossary/ansi">American National Standards Institute</a
+              >; ISA is the
+              <a href="#glossary/isa">International Society of Automation</a>. A
+              clause is a numbered section within the standard. The symbol §
+              means “section”: § 4.2.3 points to clause 4.2.3, not a different
+              document.
+            </p>
+            <p>
+              A clause reference tells you where to look. Read its wording and
+              the basis label to distinguish a requirement, recommendation,
+              definition or applied example.
+            </p>
+            <a href="#glossary/standard-and-clause-references"
+              >Standard and clause references in the glossary</a
+            >
+          </details>
+          <section
+            v-for="(section, sectionIndex) in lesson.sections"
+            :key="section.title"
+          >
             <h3>{{ section.title }}</h3>
-            <p>{{ section.text }}</p>
+            <p>
+              <LearningText :segments="lessonText.sections[sectionIndex]!" />
+            </p>
           </section>
-          <LessonCards v-if="lesson.cards" :cards="lesson.cards" />
+          <LessonCards
+            v-if="lesson.cards"
+            :cards="lesson.cards"
+            :annotations="lessonText.cards"
+          />
           <div class="lesson-note">
             <span class="eyebrow">IN A BUILDING</span>
-            <p>{{ lesson.example }}</p>
+            <p><LearningText :segments="lessonText.example" /></p>
           </div>
           <div class="exercise">
             <h3>Try it with your team</h3>
-            <p>{{ lesson.exercise }}</p>
+            <p><LearningText :segments="lessonText.exercise" /></p>
           </div>
-          <p class="takeaway">{{ lesson.takeaway }}</p>
+          <p class="takeaway">
+            <LearningText :segments="lessonText.takeaway" />
+          </p>
+
           <p class="source">
-            {{ standardTitle }} · § {{ lesson.clauses }}<br />{{ lesson.basis }}
+            {{ standardTitle }} · Clauses {{ lesson.clauses }}<br />{{
+              lesson.basis
+            }}
           </p>
           <div class="actions">
             <button
@@ -260,12 +327,23 @@ onUnmounted(() => window.removeEventListener("hashchange", syncHash));
       <label class="field search-field"
         >Find a term<input
           v-model="search"
+          @input="glossarySelection = ''"
           type="search"
           placeholder="Try salience, faceplate, or validation"
       /></label>
-      <p role="status" class="muted">{{ filteredGlossary.length }} terms</p>
+      <p role="status" class="muted">
+        {{ filteredGlossary.length }}
+        {{ filteredGlossary.length === 1 ? "term" : "terms" }}
+      </p>
+      <a v-if="glossarySelection" href="#glossary">All glossary terms</a>
       <dl class="glossary-grid">
-        <div v-for="item in filteredGlossary" :key="item[0]" class="panel">
+        <div
+          v-for="item in filteredGlossary"
+          :id="`glossary-${glossarySlug(item[0]!)}`"
+          :key="item[0]"
+          class="panel"
+          tabindex="-1"
+        >
           <dt>{{ item[0] }}</dt>
           <dd>
             {{ item[1] }}<span class="source">{{ item[2] }}</span>
