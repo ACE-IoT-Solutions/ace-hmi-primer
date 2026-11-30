@@ -161,7 +161,7 @@ onUnmounted(() => {
             ><a class="button" href="#lab">Open the design lab</a>
           </div>
           <p class="hero-meta">
-            {{ lessons.length }} lessons · 12 lab exercises ·
+            {{ lessons.length }} lessons · 5 graphic examples ·
             {{ questions.length }} practice questions
           </p>
         </div>

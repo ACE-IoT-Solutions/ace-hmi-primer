@@ -7,7 +7,7 @@ export default defineConfig({
       name: "local",
       testMatch: [
         "app.spec.ts",
-        "gap-review.spec.ts",
+        "scrolling-lab.spec.ts",
         "coil-diagnostics.spec.ts",
         "building-hierarchy.spec.ts",
         "learning-feedback.spec.ts",

@@ -3,7 +3,7 @@ import { computed, ref } from "vue";
 import type { LabSnapshot } from "../lib/lab";
 import { pointDiagnostic, type BuildingPoint } from "../lib/building-hierarchy";
 import { useTemperatureUnits } from "../lib/units";
-const props = defineProps<{ snapshot: LabSnapshot }>();
+const props = defineProps<{ snapshot: LabSnapshot; embedded?: boolean }>();
 const point = defineModel<BuildingPoint>("point", { required: true });
 const emit = defineEmits<{ close: [] }>();
 const tab = ref("point");
@@ -28,12 +28,16 @@ const marker = computed(() =>
 <template>
   <section
     class="building-point ws-point-inspector"
-    role="dialog"
+    :role="embedded ? 'region' : 'dialog'"
     aria-label="AHU-01 point diagnostics"
   >
     <header class="ws-point-title">
       <strong>{{ diagnostic.binding }} / Point details</strong
-      ><button aria-label="Close point inspector" @click="emit('close')">
+      ><button
+        v-if="!embedded"
+        aria-label="Close point inspector"
+        @click="emit('close')"
+      >
         ×
       </button>
     </header>
@@ -74,6 +78,7 @@ const marker = computed(() =>
       ><span>{{ value(diagnostic.range[1]!) }}</span>
     </div>
     <div
+      v-if="!embedded"
       class="ws-point-tabs"
       role="group"
       aria-label="Point inspector sections"
@@ -86,7 +91,10 @@ const marker = computed(() =>
         Procedure
       </button>
     </div>
-    <dl v-if="tab === 'point'" class="point-metadata ws-keyvalue ws-pad">
+    <dl
+      v-if="embedded || tab === 'point'"
+      class="point-metadata ws-keyvalue ws-pad"
+    >
       <div>
         <dt>Object</dt>
         <dd>{{ diagnostic.binding }}</dd>

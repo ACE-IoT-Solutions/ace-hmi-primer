@@ -101,7 +101,7 @@ const baseLessons: Lesson[] = [
     example:
       "An operator might use a campus or single-building services overview (L1), a West building air-service operating display with routine controls (L2), an AHU cooling subsystem display with independent valve position and water temperatures (L3), and a feedback-point diagnostic faceplate with quality, sample age, interlocks and procedures (L4). The same AHU can appear at several levels. These are ACE mappings, not a prescribed campus/building/floor/equipment hierarchy.",
     exercise:
-      "Open Four display levels in buildings in the design lab. Follow a valve-travel fault from the overview through air-service operation and coil detail to the position-feedback faceplate. Repeat with stale feedback, then compare campus and single-building operator responsibilities.",
+      "Scroll the five graphic examples in the design lab: overview (Level 1), AHU operation (Level 2), coil detail (Level 3), point diagnostics (Level 4) and operator actions (Level 2). Compare Default, Good and Compromise using the same process condition.",
     takeaway:
       "Expose detail when it supports the task while preserving context.",
     clauses: "6.3–6.3.4; 7.2.2",
@@ -128,7 +128,7 @@ const baseLessons: Lesson[] = [
     example:
       "Instead of a bright green fan and blue duct during all normal operation, use quiet normal states and an explicit “SUPPLY TEMPERATURE HIGH” label when needed. An alarm border and text keep the meaning visible in grayscale.",
     exercise:
-      "Compare the animated 3D mimic with the task-focused display. Pause the motion, then compare decorative 3D, 3D with operating context, and the task-focused display. Identify which information supplies evidence about the process. Check the presentations in grayscale.",
+      "In the design lab, compare Default (bad but shiny), Good (plain and clear) and Compromise (shiny with context). Pause the animation and identify which readings and explanations support the operating task. Check the graphics in grayscale.",
     takeaway:
       "A condition should remain understandable when its color disappears.",
     clauses: "4.2.2.1.2; 5.2.1.1–5.2.1.5",

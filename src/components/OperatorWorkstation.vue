@@ -1,12 +1,16 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import type { LabSnapshot } from "../lib/lab";
+import type { LabPresentation } from "../lib/lab-presentation";
 import { buildingCondition } from "../lib/building-hierarchy";
 const props = defineProps<{
   snapshot: LabSnapshot;
   target: number;
   level: number;
   assignment: string;
+  navigation?: boolean;
+  presentation?: LabPresentation;
+  displayTitle?: string;
 }>();
 const emit = defineEmits<{
   navigate: [level: number];
@@ -30,6 +34,7 @@ const attention = computed(() => condition.value !== "Within operating band");
 <template>
   <section
     class="operator-workstation"
+    :class="`ws-presentation-${presentation ?? 'good'}`"
     aria-label="Simulated facilities operator workstation"
   >
     <header class="ws-titlebar">
@@ -39,7 +44,11 @@ const attention = computed(() => condition.value !== "Within operating band");
       }}</span
       ><span class="ws-simulation">SIMULATION / FIXED SNAPSHOT</span>
     </header>
-    <nav class="ws-nav" aria-label="Workstation displays">
+    <nav
+      v-if="navigation !== false"
+      class="ws-nav"
+      aria-label="Workstation displays"
+    >
       <button
         v-for="(title, i) in titles"
         :key="title"
@@ -60,12 +69,16 @@ const attention = computed(() => condition.value !== "Within operating band");
     <div
       class="ws-condition"
       :class="{
-        'ws-attention': attention,
+        'ws-attention': attention && presentation !== 'default',
         'ws-lost': snapshot.commState === 'disconnected',
       }"
       role="status"
     >
-      <strong>{{ attention ? "△" : "●" }} {{ condition }}</strong
+      <strong>{{
+        presentation === "default" && snapshot.commState !== "disconnected"
+          ? "Equipment point monitor"
+          : `${attention ? "△" : "●"} ${condition}`
+      }}</strong
       ><span>{{
         snapshot.points.coolingValve.override
           ? "OPERATOR OVERRIDE ACTIVE"
