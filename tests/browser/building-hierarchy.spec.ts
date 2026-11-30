@@ -39,13 +39,10 @@ test("point selection and independent quality remain consistent through mode and
 }) => {
   await page.goto("/#lab");
   await page.getByRole("radio", { name: /^Good/ }).check();
-  await page.getByLabel("Process condition").selectOption("feedback-lost");
   await expect(page.locator("#lab-point .point-metadata")).toContainText(
-    "STALE",
+    "GOOD",
   );
-  await expect(page.locator("#lab-point .point-metadata")).toContainText(
-    "720 s",
-  );
+  await expect(page.locator("#lab-point .point-metadata")).toContainText("5 s");
   await page.getByLabel("Diagnostic point").selectOption("enteringWater");
   await page.getByRole("radio", { name: /^Compromise/ }).check();
   await page

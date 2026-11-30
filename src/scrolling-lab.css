@@ -144,10 +144,6 @@
   .lab-common-controls {
     gap: 0.4rem;
   }
-  .lab-common-controls > label:first-child {
-    flex: 1;
-    min-width: 0;
-  }
   .lab-common-controls select {
     width: 100%;
   }
@@ -178,9 +174,6 @@
 .lab-common-controls {
   margin: 1rem 0;
 }
-.lab-common-controls > label:first-child {
-  width: min(400px, 100%);
-}
 @media (max-width: 720px) {
   .lab-global-presentations label {
     font-size: 0.78rem;
@@ -191,10 +184,6 @@
     grid-template-columns: 70px minmax(0, 1fr) 75px;
     align-items: end;
     gap: 0.6rem;
-  }
-  .lab-common-controls > label:first-child {
-    width: auto;
-    grid-column: 1 / -1;
   }
   .lab-common-controls .lab-grayscale {
     font-size: 0.7rem;

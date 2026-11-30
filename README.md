@@ -21,7 +21,7 @@ Completed results can be collected in Google Sheets and optionally added to Pipe
 ## Learning resources
 
 - Ten lessons covering operator tasks, lifecycle and system standards, structure/navigation, visual emphasis, information context, interaction, performance, validation/training, alarms, and workspace/devices/access.
-- One scrollable design lab with five real-world graphic examples and one shared presentation selector: Default (bad but shiny), Good (plain and clear), and Compromise (shiny with operating context). Compare site overview, AHU operation, coil diagnosis, point details and operator actions using the same process condition, units and readings.
+- One scrollable design lab with five real-world graphic examples and one shared presentation selector: Default (bad but shiny), Good (plain and clear), and Compromise (shiny with operating context). Compare site overview, AHU operation, coil diagnosis, point details and operator actions using the same fixed valve-travel fault, units and readings.
 - Searchable glossary with 55 terms, source locators and direct links from first-use lesson terms.
 - Sixty original practice questions, at least five per lesson, with explanations, source clauses, and explicit basis labels. Rounds contain 15 distinct questions.
 - Results review, JSON result download, and a printable 16-topic project review checklist.
@@ -75,9 +75,9 @@ The [reference-project review](docs/reference-project-review.md) explains which 
 
 Open **Design lab** and scroll through five examples. A single sticky selector applies **Default**, **Good** or **Compromise** to the whole page; there is no exercise menu or required level navigation. The four display levels are visible in the section headings. Equipment/sensor links jump to the corresponding example further down the page.
 
-Default emphasizes 3D equipment, saturated colors and isolated readouts. Good uses plain workstation drawings and explicit context. Compromise keeps the equipment art while adding paired command/feedback, targets, trends, quality, units and written explanations around the equipment. All three use the same scenario snapshot. The process-condition, temperature-unit, motion and grayscale controls are shared. Presentation changes preserve the accepted target, selected diagnostic point and pending controller write.
+Default emphasizes 3D equipment, saturated colors and isolated readouts. Good uses plain workstation drawings and explicit context. Compromise keeps the equipment art while adding paired command/feedback, targets, trends, quality, units and written explanations around the equipment. All three use the same scenario snapshot. The examples use one fixed valve-travel fault snapshot. Temperature-unit, motion and grayscale controls are shared. Presentation changes preserve the accepted target, selected diagnostic point and pending controller write.
 
-The Actions example reviews and confirms target changes and records simulated controller acknowledgement without inventing process response. Selecting the shared chiller-trip condition also provides an alarm list; acknowledging an alarm leaves its condition active. These examples use original SVG/code graphics, not vendor screenshots or copied standard illustrations.
+The Actions example reviews and confirms target changes and records simulated controller acknowledgement without inventing process response. These examples use original SVG/code graphics, not vendor screenshots or copied standard illustrations.
 
 ## GitHub Pages deployment
 

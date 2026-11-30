@@ -7,6 +7,9 @@ test("lab is one scrollable page with five graphic examples and a single shared 
   await expect(
     page.getByRole("combobox", { name: "Lab exercise", exact: true }),
   ).toHaveCount(0);
+  await expect(
+    page.getByRole("combobox", { name: "Process condition", exact: true }),
+  ).toHaveCount(0);
   await expect(page.getByRole("radio")).toHaveCount(3);
   await expect(page.getByRole("radio", { name: /^Default/ })).toBeChecked();
   for (const id of ids)
@@ -88,12 +91,11 @@ test("a mode change preserves pending writes, accepted target and process readin
   await page.getByRole("radio", { name: /^Default/ }).check();
   await expect(actions.locator(".action-readings")).toContainText("18.0 °C");
 });
-test("readable controls reject invalid and disconnected writes and acknowledgement leaves alarms active", async ({
+test("readable controls validate target entries and distinguish acceptance from process response", async ({
   page,
 }) => {
   await page.goto("/#lab");
   await page.getByRole("radio", { name: /^Good/ }).check();
-  await page.getByLabel("Process condition").selectOption("disconnected");
   const actions = page.locator("#lab-actions");
   await actions
     .getByRole("button", {
@@ -143,18 +145,10 @@ test("readable controls reject invalid and disconnected writes and acknowledgeme
   expect(contrast.ratio).toBeGreaterThanOrEqual(4.5);
   expect(contrast.opacity).toBe("1");
   await expect(actions.locator(".action-write-state")).toContainText(
-    "Write rejected",
+    "Write accepted",
   );
-  await expect(actions.locator(".action-readings")).toContainText("16.0 °C");
-  await page.getByLabel("Process condition").selectOption("cascade");
-  const chiller = actions.getByRole("row").filter({ hasText: "Chiller trip" });
-  await chiller
-    .getByRole("button", { name: "Acknowledge", exact: true })
-    .click();
-  await expect(
-    chiller.getByRole("button", { name: "Acknowledged", exact: true }),
-  ).toBeDisabled();
-  await expect(chiller).toContainText("ACTIVE");
+  await expect(actions.locator(".action-readings")).toContainText("18.0 °C");
+  await expect(actions.locator(".action-readings")).toContainText("24.4 °C");
 });
 test("reduced motion, grayscale and all three modes work on a phone without document overflow", async ({
   page,
@@ -186,11 +180,10 @@ test("reduced motion, grayscale and all three modes work on a phone without docu
   }
 });
 
-test("pausing motion and switching presentations preserve values while history distinguishes recovery", async ({
+test("pausing motion and switching presentations preserve fixed readings and history", async ({
   page,
 }) => {
   await page.goto("/#lab");
-  await page.getByLabel("Process condition").selectOption("high");
   await page
     .getByRole("button", { name: "Pause decorative animation", exact: true })
     .click();
@@ -203,10 +196,7 @@ test("pausing motion and switching presentations preserve values while history d
   const chart = page
     .locator("#lab-ahu")
     .getByRole("img", { name: /Supply temperature trend/ });
-  const rising = await chart.getAttribute("aria-label");
-  await page.getByLabel("Process condition").selectOption("recovering");
-  const recovering = await chart.getAttribute("aria-label");
-  expect(recovering).not.toBe(rising);
+  const history = await chart.getAttribute("aria-label");
   await expect(page.locator("#lab-ahu .service-values")).toContainText(
     "24.4 °C",
   );
@@ -215,7 +205,7 @@ test("pausing motion and switching presentations preserve values while history d
     page
       .locator("#lab-ahu")
       .getByRole("img", { name: /Supply temperature trend/ }),
-  ).toHaveAttribute("aria-label", recovering!);
+  ).toHaveAttribute("aria-label", history!);
   await expect(page.locator("#lab-ahu .fan-rotor")).toHaveCSS(
     "animation-play-state",
     "paused",

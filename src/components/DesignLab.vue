@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
+import { computed, nextTick, onMounted, onUnmounted, ref } from "vue";
 import { labScenarios } from "../data/lab-scenarios";
-import { buildingCases, type BuildingPoint } from "../lib/building-hierarchy";
-import { acknowledgeAlarm, type Scenario, type WriteState } from "../lib/lab";
+import type { BuildingPoint } from "../lib/building-hierarchy";
+import { acknowledgeAlarm, type WriteState } from "../lib/lab";
 import {
   labExamples,
   labPresentations,
@@ -21,8 +21,7 @@ import LabPointExample from "./LabPointExample.vue";
 import LabActionsExample from "./LabActionsExample.vue";
 const units = provideTemperatureUnits();
 const presentation = ref<LabPresentation>("default");
-const scenario = ref<Scenario>("valve-stuck"),
-  target = ref(16),
+const target = ref(16),
   point = ref<BuildingPoint>("valvePosition");
 const acknowledged = ref<string[]>([]);
 const writeState = ref<WriteState>({
@@ -43,11 +42,8 @@ onMounted(() => {
   motionPreference.addEventListener("change", syncMotion);
 });
 onUnmounted(() => motionPreference?.removeEventListener("change", syncMotion));
-watch(scenario, () => {
-  writeState.value = { phase: "idle", message: "No write requested." };
-});
 const snapshot = computed(() => {
-  const base = labScenarios[scenario.value];
+  const base = labScenarios["valve-stuck"];
   return {
     ...base,
     writeState: writeState.value,
@@ -125,12 +121,6 @@ async function jump(id: string, selectedPoint?: BuildingPoint) {
   </div>
   <div class="lab-common-controls">
     <label
-      >Process condition<select v-model="scenario">
-        <option v-for="[id, label] in buildingCases" :key="id" :value="id">
-          {{ label }}
-        </option>
-      </select></label
-    ><label
       >Temperature units<select v-model="units.unit.value">
         <option value="C">°C</option>
         <option value="F">°F</option>
@@ -234,7 +224,6 @@ async function jump(id: string, selectedPoint?: BuildingPoint) {
         />
         <LabActionsExample
           v-else
-          :key="scenario"
           v-model:target="target"
           :snapshot="snapshot"
           :presentation="presentation"
